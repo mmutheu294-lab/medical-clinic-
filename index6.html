@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maya Medical Clinic HMS</title>
+<style>
+:root {
+  --primary:#0B1F3A;--primary-mid:#122844;--accent:#0EA5A0;--accent2:#06b6d4;
+  --success:#10B981;--warning:#F59E0B;--danger:#EF4444;--info:#6366f1;
+  --white:#fff;--bg:#f0f4f8;
+  --g50:#F8FAFC;--g100:#F1F5F9;--g200:#E2E8F0;--g300:#CBD5E1;
+  --g400:#94A3B8;--g500:#64748B;--g600:#475569;--g700:#334155;
+  --g800:#1E293B;--g900:#0F172A;
+  --sh:0 1px 3px rgba(0,0,0,.08);--shm:0 4px 16px rgba(0,0,0,.10);--shl:0 10px 40px rgba(0,0,0,.14);
+  --tr:180ms ease;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--g800);-webkit-font-smoothing:antialiased}
+#app{display:flex;height:100vh;overflow:hidden}
+
+/* ── SIDEBAR ── */
+.sb{width:240px;background:linear-gradient(180deg,var(--primary) 0%,#0d2240 100%);display:flex;flex-direction:column;flex-shrink:0;overflow:hidden}
+.sb-scroll{flex:1;overflow-y:auto;overflow-x:hidden}
+.sb-scroll::-webkit-scrollbar{width:3px}
+.sb-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:2px}
+.sb-logo{padding:18px 16px 14px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.sb-logo-icon{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(14,165,160,.4)}
+.sb-logo-icon svg{width:19px;height:19px;stroke:#fff;stroke-width:2.5;fill:none}
+.sb-logo h2{font-size:13px;font-weight:800;color:#fff;letter-spacing:-.2px}
+.sb-logo p{font-size:9.5px;color:rgba(255,255,255,.4);margin-top:1px}
+.sb-sec{padding:14px 14px 4px;font-size:9px;font-weight:700;color:rgba(255,255,255,.28);text-transform:uppercase;letter-spacing:1.3px}
+.sb-nav{padding:6px 8px}
+.ni{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:9px;background:transparent;color:rgba(255,255,255,.52);border:none;cursor:pointer;font-size:12px;font-weight:500;transition:all var(--tr);width:100%;text-align:left;margin-bottom:1px}
+.ni svg{width:15px;height:15px;flex-shrink:0;stroke:currentColor;stroke-width:2;fill:none}
+.ni:hover{background:rgba(255,255,255,.09);color:rgba(255,255,255,.85)}
+.ni.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 3px 10px rgba(14,165,160,.35)}
+.nb{margin-left:auto;background:var(--danger);color:#fff;font-size:9px;font-weight:800;padding:1px 5px;border-radius:20px;min-width:15px;text-align:center;line-height:1.5}
+.sb-footer{padding:10px 8px 14px;border-top:1px solid rgba(255,255,255,.08);flex-shrink:0}
+.uc{display:flex;align-items:center;gap:9px;padding:8px 10px 10px}
+.ua{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;flex-shrink:0}
+.ui-name{font-size:11.5px;font-weight:700;color:#fff}
+.ui-role{font-size:9.5px;color:rgba(255,255,255,.38)}
+.sb-btn{width:100%;display:flex;align-items:center;gap:7px;padding:7px 10px;background:transparent;color:rgba(255,255,255,.38);border:none;border-radius:8px;cursor:pointer;font-size:11.5px;font-weight:500;transition:all var(--tr)}
+.sb-btn:hover{background:rgba(255,255,255,.08);color:rgba(255,255,255,.65)}
+.sb-btn svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.hdr{background:#fff;border-bottom:1px solid var(--g200);padding:0 26px;height:60px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.hdr-left h1{font-size:16px;font-weight:800;color:var(--g900)}
+.hdr-left p{font-size:11px;color:var(--g400)}
+.hdr-right{display:flex;align-items:center;gap:12px}
+.search{position:relative}
+.search input{padding:7px 12px 7px 32px;border:1.5px solid var(--g200);border-radius:9px;background:var(--g50);font-size:12px;width:200px;transition:all var(--tr);color:var(--g700)}
+.search input:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(14,165,160,.1)}
+.search svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:13px;height:13px;stroke:var(--g400);stroke-width:2;fill:none}
+.icon-btn{position:relative;background:var(--g50);border:1.5px solid var(--g200);width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all var(--tr);color:var(--g500)}
+.icon-btn:hover{background:#fff;border-color:var(--g300)}
+.icon-btn svg{width:15px;height:15px;stroke:currentColor;stroke-width:2;fill:none}
+.icon-btn .dot{position:absolute;top:5px;right:5px;width:7px;height:7px;background:var(--danger);border-radius:50%;border:2px solid #fff}
+.av{display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex-shrink:0;border-radius:50%}
+
+/* ── CONTENT ── */
+.ca{flex:1;overflow-y:auto;overflow-x:hidden;padding:22px 26px}
+.ca::-webkit-scrollbar{width:6px}
+.ca::-webkit-scrollbar-thumb{background:var(--g300);border-radius:3px}
+.page{display:none}.page.active{display:block}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+.ph h2{font-size:18px;font-weight:800;color:var(--g900)}
+.ph p{font-size:11.5px;color:var(--g400);margin-top:2px}
+
+/* ── COMPONENTS ── */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 15px;border:none;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;transition:all var(--tr);white-space:nowrap}
+.btn svg{width:13px;height:13px;stroke:currentColor;stroke-width:2.5;fill:none}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 3px 10px rgba(14,165,160,.3)}
+.btn-primary:hover{box-shadow:0 5px 16px rgba(14,165,160,.45);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--g600);border:1.5px solid var(--g200)}
+.btn-ghost:hover{background:var(--g50)}
+.btn-danger{background:rgba(239,68,68,.1);color:var(--danger);border:1px solid rgba(239,68,68,.2)}
+.btn-sm{padding:5px 11px;font-size:11px}
+.card{background:#fff;border:1px solid var(--g200);border-radius:14px;padding:18px;box-shadow:var(--sh);transition:box-shadow var(--tr)}
+.card:hover{box-shadow:var(--shm)}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--g100)}
+.ch h3{font-size:13px;font-weight:700;color:var(--g800);margin:0}
+.ch a,.ch span{font-size:11px;cursor:pointer}
+.sc{background:#fff;border:1px solid var(--g200);border-radius:14px;padding:16px;display:flex;align-items:flex-start;gap:12px;box-shadow:var(--sh)}
+.si{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.si svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none}
+.sc-val{font-size:22px;font-weight:800;color:var(--g900);line-height:1}
+.sc-lbl{font-size:11px;color:var(--g500);margin-top:3px}
+.sc-trend{font-size:10px;font-weight:600;margin-top:5px}
+.sc-trend.up{color:var(--success)}.sc-trend.down{color:var(--danger)}
+.tw{background:#fff;border:1px solid var(--g200);border-radius:14px;overflow:hidden;box-shadow:var(--sh)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead{background:var(--g50);border-bottom:1.5px solid var(--g200)}
+th{padding:9px 13px;text-align:left;font-weight:700;color:var(--g500);font-size:10px;text-transform:uppercase;letter-spacing:.6px}
+td{padding:10px 13px;border-bottom:1px solid var(--g100);color:var(--g700)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--g50)}
+code{font-size:10px;background:var(--g100);padding:2px 5px;border-radius:4px;color:var(--g600);font-family:monospace}
+.bd{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700}
+.bd::before{content:'';width:4px;height:4px;border-radius:50%;background:currentColor}
+.bd-success{background:rgba(16,185,129,.1);color:var(--success)}
+.bd-warning{background:rgba(245,158,11,.1);color:var(--warning)}
+.bd-danger{background:rgba(239,68,68,.1);color:var(--danger)}
+.bd-info{background:rgba(99,102,241,.1);color:var(--info)}
+.bd-teal{background:rgba(14,165,160,.1);color:var(--accent)}
+.bd-gray{background:var(--g100);color:var(--g500)}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:1000;padding:16px;backdrop-filter:blur(3px)}
+.mo.active{display:flex}
+.md{background:#fff;border-radius:18px;box-shadow:var(--shl);width:100%;max-width:560px;max-height:90vh;overflow-y:auto;animation:su .22s ease}
+@keyframes su{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--g200);position:sticky;top:0;background:#fff;z-index:1;border-radius:18px 18px 0 0}
+.mh h2{font-size:14px;font-weight:800;color:var(--g900)}
+.mc{padding:20px 22px}
+.mf{padding:14px 22px;border-top:1px solid var(--g100);display:flex;gap:8px;justify-content:flex-end;background:var(--g50);border-radius:0 0 18px 18px}
+.close-btn{background:var(--g100);border:none;width:28px;height:28px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--g500);transition:all var(--tr)}
+.close-btn:hover{background:var(--g200)}
+.close-btn svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.5;fill:none}
+.fg{margin-bottom:12px}
+.fg label{display:block;font-size:10.5px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.fg input,.fg select,.fg textarea{width:100%;padding:8px 11px;border:1.5px solid var(--g200);border-radius:9px;font-size:12.5px;color:var(--g800);background:#fff;transition:all var(--tr);font-family:inherit}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(14,165,160,.1)}
+.fg textarea{min-height:80px;resize:vertical}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.mt{margin-top:16px}
+.alert{padding:11px 14px;border-radius:10px;font-size:12px;display:flex;align-items:flex-start;gap:9px;margin-bottom:10px;border:1px solid transparent}
+.alert svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;flex-shrink:0;margin-top:1px}
+.al-warn{background:rgba(245,158,11,.08);color:#92400e;border-color:rgba(245,158,11,.25)}
+.al-succ{background:rgba(16,185,129,.08);color:#065f46;border-color:rgba(16,185,129,.2)}
+.al-info{background:rgba(99,102,241,.08);color:#3730a3;border-color:rgba(99,102,241,.2)}
+.al-danger{background:rgba(239,68,68,.08);color:#991b1b;border-color:rgba(239,68,68,.2)}
+.pb{height:5px;background:var(--g100);border-radius:3px;overflow:hidden;margin-top:5px}
+.pb-fill{height:100%;border-radius:3px;transition:width .6s ease}
+.vital{display:flex;flex-direction:column;align-items:center;padding:12px 8px;background:var(--g50);border-radius:10px;border:1px solid var(--g200)}
+.vital-val{font-size:18px;font-weight:800;color:var(--g900);line-height:1}
+.vital-unit{font-size:9px;color:var(--g400);font-weight:600;margin-top:2px}
+.vital-lbl{font-size:9.5px;color:var(--g500);margin-top:5px;font-weight:600;text-align:center}
+.sep{border:none;border-top:1px solid var(--g100);margin:12px 0}
+.tl-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--g100)}
+.tl-item:last-child{border-bottom:none}
+.tl-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.tl-title{font-size:12px;font-weight:600;color:var(--g800)}
+.tl-sub{font-size:10.5px;color:var(--g400);margin-top:1px}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--g900);color:#fff;padding:11px 16px;border-radius:11px;font-size:12px;font-weight:600;box-shadow:var(--shl);z-index:9999;display:flex;align-items:center;gap:7px;animation:tin .25s ease;max-width:320px}
+.toast svg{width:15px;height:15px;stroke:currentColor;stroke-width:2.5;fill:none;flex-shrink:0}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.toast.success{background:var(--success)}.toast.danger{background:var(--danger)}.toast.warning{background:var(--warning);color:var(--g900)}
+@media(max-width:900px){.g4,.g5{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.g4,.g5,.g3,.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ══════════════════ SIDEBAR ══════════════════ -->
+<aside class="sb">
+  <div class="sb-logo">
+    <div class="sb-logo-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+    <div><h2>Maya Medical</h2><p>Hospital Management System</p></div>
+  </div>
+
+  <div class="sb-scroll">
+    <div class="sb-nav">
+      <div class="sb-sec">Main</div>
+
+      <button class="ni active" data-page="dashboard">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </button>
+
+      <div class="sb-sec">Outpatient</div>
+
+      <button class="ni" data-page="patients">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Patients
+      </button>
+
+      <button class="ni" data-page="appointments">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Appointments
+        <span class="nb" id="appt-badge">4</span>
+      </button>
+
+      <button class="ni" data-page="emr">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        Medical Records
+      </button>
+
+      <button class="ni" data-page="prescriptions">
+        <svg viewBox="0 0 24 24"><path d="M9 12h6m-3-3v6m9-7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l6 6z"/></svg>
+        Prescriptions
+      </button>
+
+      <button class="ni" data-page="triage">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Triage / Vitals
+      </button>
+
+      <div class="sb-sec">Clinical</div>
+
+      <button class="ni" data-page="doctors">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>
+        Doctors
+      </button>
+
+      <button class="ni" data-page="emergency">
+        <svg viewBox="0 0 24 24"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"/></svg>
+        Emergency / ER
+        <span class="nb" id="er-badge">2</span>
+      </button>
+
+      <button class="ni" data-page="inpatient">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        Inpatient / Wards
+      </button>
+
+      <button class="ni" data-page="surgery">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+        Surgery / OT
+      </button>
+
+      <button class="ni" data-page="laboratory">
+        <svg viewBox="0 0 24 24"><path d="M6 2l.01 6L2 14h12L9.99 8 10 2"/><line x1="6" y1="2" x2="10" y2="2"/></svg>
+        Laboratory
+      </button>
+
+      <button class="ni" data-page="radiology">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Radiology / X-Ray
+      </button>
+
+      <button class="ni" data-page="bloodbank">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6 8 4 12 4 15a8 8 0 0 0 16 0c0-3-2-7-8-13z"/></svg>
+        Blood Bank
+      </button>
+
+      <button class="ni" data-page="discharge">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Discharge
+      </button>
+
+      <div class="sb-sec">Pharmacy & Supply</div>
+
+      <button class="ni" data-page="pharmacy">
+        <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg>
+        Pharmacy
+        <span class="nb" id="pharm-badge">2</span>
+      </button>
+
+      <button class="ni" data-page="inventory">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        Inventory
+      </button>
+
+      <button class="ni" data-page="suppliers">
+        <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Suppliers
+      </button>
+
+      <div class="sb-sec">Finance</div>
+
+      <button class="ni" data-page="billing">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Billing
+      </button>
+
+      <button class="ni" data-page="insurance">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Insurance / HMO
+      </button>
+
+      <button class="ni" data-page="payroll">
+        <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        Payroll
+      </button>
+
+      <div class="sb-sec">Administration</div>
+
+      <button class="ni" data-page="staff">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Staff / HR
+      </button>
+
+      <button class="ni" data-page="ambulance">
+        <svg viewBox="0 0 24 24"><rect x="1" y="9" width="22" height="11" rx="1"/><path d="M23 9l-2-5H3L1 9"/><circle cx="7" cy="20" r="2"/><circle cx="17" cy="20" r="2"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="12" y1="10" x2="12" y2="16"/></svg>
+        Ambulance
+      </button>
+
+      <button class="ni" data-page="mortuary">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Mortuary
+      </button>
+
+      <button class="ni" data-page="reports">
+        <svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+        Reports & Analytics
+      </button>
+
+      <button class="ni" data-page="settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </button>
+
+    </div>
+  </div>
+
+  <div class="sb-footer">
+    <div class="uc">
+      <div class="av" style="width:32px;height:32px;font-size:12px;background:linear-gradient(135deg,var(--accent),var(--accent2))">A</div>
+      <div><div class="ui-name">Administrator</div><div class="ui-role">admin@maya.ph · 0704393624</div></div>
+    </div>
+    <button class="sb-btn" onclick="if(confirm('Sign out?'))toast('Signed out','warning')">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign out
+    </button>
+  </div>
+</aside>
+
+<!-- ══════════════════ MAIN ══════════════════ -->
+<div class="main">
+  <header class="hdr">
+    <div class="hdr-left">
+      <h1 id="pg-title">Dashboard</h1>
+      <p id="pg-sub">Saturday, 13 June 2026 — Maya Medical Clinic</p>
+    </div>
+    <div class="hdr-right">
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search anything…" id="srch">
+      </div>
+      <button class="icon-btn"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="dot"></span></button>
+      <button class="icon-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+      <div class="av" style="width:34px;height:34px;font-size:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));cursor:pointer">A</div>
+    </div>
+  </header>
+
+  <div class="ca">
+
+<!-- ══ DASHBOARD ══ -->
+<div id="dashboard-page" class="page active">
+  <div class="ph"><div><h2>Dashboard</h2><p>Live overview of Maya Medical Clinic</p></div><button class="btn btn-primary" onclick="toast('Report exported!','success')"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export</button></div>
+  <div class="g5">
+    <div class="sc"><div class="si" style="background:rgba(14,165,160,.1);color:var(--accent)"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><div class="sc-val">427</div><div class="sc-lbl">Total Patients</div><div class="sc-trend up">▲ +12 this week</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(99,102,241,.1);color:var(--info)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="sc-val">8</div><div class="sc-lbl">Appointments Today</div><div class="sc-trend up">▲ 4 confirmed</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(239,68,68,.1);color:var(--danger)"><svg viewBox="0 0 24 24"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"/></svg></div><div><div class="sc-val">2</div><div class="sc-lbl">ER Active Cases</div><div class="sc-trend down">▼ Needs attention</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(16,185,129,.1);color:var(--success)"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="sc-val">₱125K</div><div class="sc-lbl">Today's Revenue</div><div class="sc-trend up">▲ 8% vs yesterday</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(245,158,11,.1);color:var(--warning)"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div><div class="sc-val">52/68</div><div class="sc-lbl">Beds Occupied</div><div class="sc-trend down">16 available</div></div></div>
+  </div>
+  <div class="g2 mt">
+    <div class="card"><div class="ch"><h3>Today's Appointments</h3><a onclick="switchPage('appointments')">View all →</a></div>
+      <table><thead><tr><th>Patient</th><th>Doctor</th><th>Time</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Maria Santos</strong></td><td>Dr. Reyes</td><td>09:00</td><td><span class="bd bd-success">Confirmed</span></td></tr>
+        <tr><td><strong>Roberto Cruz</strong></td><td>Dr. Lim</td><td>10:30</td><td><span class="bd bd-warning">Pending</span></td></tr>
+        <tr><td><strong>Ana Reyes</strong></td><td>Dr. Garcia</td><td>13:00</td><td><span class="bd bd-success">Confirmed</span></td></tr>
+        <tr><td><strong>Juan Dela Cruz</strong></td><td>Dr. Reyes</td><td>15:00</td><td><span class="bd bd-danger">Urgent</span></td></tr>
+      </tbody></table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card"><div class="ch"><h3>Bed Occupancy</h3><span class="bd bd-warning">76%</span></div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span>General Ward A</span><strong>14/20</strong></div><div class="pb"><div class="pb-fill" style="width:70%;background:var(--accent)"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span>General Ward B</span><strong>18/20</strong></div><div class="pb"><div class="pb-fill" style="width:90%;background:var(--danger)"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span>ICU</span><strong>5/8</strong></div><div class="pb"><div class="pb-fill" style="width:62%;background:var(--warning)"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span>Pediatric</span><strong>9/15</strong></div><div class="pb"><div class="pb-fill" style="width:60%;background:var(--info)"></div></div></div>
+        </div>
+      </div>
+      <div class="card" style="padding:14px">
+        <div class="alert al-warn" style="margin-bottom:6px"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><strong>Low Stock:</strong> Paracetamol 500mg — 18 units left</div></div>
+        <div class="alert al-danger" style="margin-bottom:0"><svg viewBox="0 0 24 24"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"/></svg><div><strong>ER Alert:</strong> 2 critical patients need attention</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PATIENTS ══ -->
+<div id="patients-page" class="page">
+  <div class="ph"><div><h2>Patients</h2><p>Register and manage all patients</p></div><button class="btn btn-primary" onclick="openM('patient-modal')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Register Patient</button></div>
+  <div class="tw"><table><thead><tr><th>ID</th><th>Patient</th><th>DOB</th><th>Gender</th><th>Phone</th><th>Blood</th><th>Insurance</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+    <tr><td><code>P001</code></td><td><strong>Maria Santos</strong></td><td>12 Mar 1985</td><td>F</td><td>0917-123-4567</td><td><span class="bd bd-danger">O+</span></td><td><span class="bd bd-teal">PhilHealth</span></td><td><span class="bd bd-success">Active</span></td><td><button class="btn btn-ghost btn-sm" onclick="openM('patient-view-modal')">View</button></td></tr>
+    <tr><td><code>P002</code></td><td><strong>Roberto Cruz</strong></td><td>22 Jul 1972</td><td>M</td><td>0928-123-4567</td><td><span class="bd bd-info">A+</span></td><td><span class="bd bd-info">Maxicare</span></td><td><span class="bd bd-success">Active</span></td><td><button class="btn btn-ghost btn-sm" onclick="openM('patient-view-modal')">View</button></td></tr>
+    <tr><td><code>P003</code></td><td><strong>Ana Reyes</strong></td><td>05 Sep 1990</td><td>F</td><td>0918-234-5678</td><td><span class="bd bd-warning">B+</span></td><td><span class="bd bd-warning">Medicard</span></td><td><span class="bd bd-success">Active</span></td><td><button class="btn btn-ghost btn-sm" onclick="openM('patient-view-modal')">View</button></td></tr>
+    <tr><td><code>P004</code></td><td><strong>Juan Dela Cruz</strong></td><td>14 Jan 1968</td><td>M</td><td>0921-345-6789</td><td><span class="bd bd-danger">AB-</span></td><td><span class="bd bd-gray">None</span></td><td><span class="bd bd-danger">Critical</span></td><td><button class="btn btn-ghost btn-sm" onclick="openM('patient-view-modal')">View</button></td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ APPOINTMENTS ══ -->
+<div id="appointments-page" class="page">
+  <div class="ph"><div><h2>Appointments</h2><p>Schedule and manage consultations</p></div><button class="btn btn-primary" onclick="openM('appt-modal')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Book Appointment</button></div>
+  <div class="tw"><table><thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+    <tr><td><code>A001</code></td><td>Maria Santos</td><td>Dr. Jose Reyes</td><td>13 Jun 2026</td><td>09:00</td><td>Consultation</td><td><span class="bd bd-success">Confirmed</span></td><td><button class="btn btn-ghost btn-sm">Edit</button></td></tr>
+    <tr><td><code>A002</code></td><td>Roberto Cruz</td><td>Dr. Antonio Lim</td><td>13 Jun 2026</td><td>10:30</td><td>Follow-up</td><td><span class="bd bd-warning">Pending</span></td><td><button class="btn btn-ghost btn-sm">Edit</button></td></tr>
+    <tr><td><code>A003</code></td><td>Ana Reyes</td><td>Dr. Maria Garcia</td><td>13 Jun 2026</td><td>13:00</td><td>Check-up</td><td><span class="bd bd-success">Confirmed</span></td><td><button class="btn btn-ghost btn-sm">Edit</button></td></tr>
+    <tr><td><code>A004</code></td><td>Juan Dela Cruz</td><td>Dr. Jose Reyes</td><td>13 Jun 2026</td><td>15:00</td><td>Emergency</td><td><span class="bd bd-danger">Urgent</span></td><td><button class="btn btn-ghost btn-sm">Edit</button></td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ EMR ══ -->
+<div id="emr-page" class="page">
+  <div class="ph"><div><h2>Medical Records</h2><p>Electronic patient records and clinical notes</p></div><button class="btn btn-primary" onclick="openM('emr-modal')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Record</button></div>
+  <div class="g2">
+    <div class="card"><div class="ch"><h3>Maria Santos — P001</h3><span class="bd bd-danger">Hypertension</span></div>
+      <div class="g4" style="margin-bottom:12px">
+        <div class="vital"><div class="vital-val">145</div><div class="vital-unit">mmHg</div><div class="vital-lbl">Systolic</div></div>
+        <div class="vital"><div class="vital-val">92</div><div class="vital-unit">mmHg</div><div class="vital-lbl">Diastolic</div></div>
+        <div class="vital"><div class="vital-val">78</div><div class="vital-unit">bpm</div><div class="vital-lbl">Heart Rate</div></div>
+        <div class="vital"><div class="vital-val">36.8</div><div class="vital-unit">°C</div><div class="vital-lbl">Temp</div></div>
+      </div>
+      <div style="font-size:12px;line-height:1.8"><strong>Doctor:</strong> Dr. Jose Reyes &nbsp;·&nbsp; <strong>Date:</strong> 13 Jun 2026<br><strong>Diagnosis:</strong> Hypertension Stage 1<br><strong>Treatment:</strong> Amlodipine 5mg OD, low-sodium diet</div>
+      <div style="background:var(--g50);border-left:3px solid var(--accent);padding:9px 11px;border-radius:0 8px 8px 0;margin-top:10px;font-size:11.5px;color:var(--g600)">BP 145/92. Patient counselled on lifestyle modification. Follow-up in 2 weeks.</div>
+    </div>
+    <div class="card"><div class="ch"><h3>Visit Timeline</h3></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--danger)"></div><div class="tl-content"><div class="tl-title">Emergency — BP Crisis</div><div class="tl-sub">10 Jun 2026 · Dr. Reyes · BP 180/110</div></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--warning)"></div><div class="tl-content"><div class="tl-title">Follow-up Consultation</div><div class="tl-sub">20 May 2026 · Dr. Reyes · BP 152/98</div></div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--success)"></div><div class="tl-content"><div class="tl-title">Annual Check-up</div><div class="tl-sub">02 Jan 2026 · All normal</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PRESCRIPTIONS ══ -->
+<div id="prescriptions-page" class="page">
+  <div class="ph"><div><h2>Prescriptions</h2><p>Issue and manage patient prescriptions</p></div><button class="btn btn-primary" onclick="openM('rx-modal')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Prescription</button></div>
+  <div class="tw"><table><thead><tr><th>Rx ID</th><th>Patient</th><th>Doctor</th><th>Medicine</th><th>Dosage</th><th>Duration</th><th>Date</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><code>RX001</code></td><td>Maria Santos</td><td>Dr. Reyes</td><td>Amlodipine 5mg</td><td>1 tab OD</td><td>30 days</td><td>13 Jun 2026</td><td><span class="bd bd-success">Active</span></td></tr>
+    <tr><td><code>RX002</code></td><td>Roberto Cruz</td><td>Dr. Lim</td><td>Atorvastatin 20mg</td><td>1 tab OD</td><td>60 days</td><td>11 Jun 2026</td><td><span class="bd bd-success">Active</span></td></tr>
+    <tr><td><code>RX003</code></td><td>Ana Reyes</td><td>Dr. Garcia</td><td>Amoxicillin 500mg</td><td>1 cap TID</td><td>7 days</td><td>09 Jun 2026</td><td><span class="bd bd-gray">Completed</span></td></tr>
+    <tr><td><code>RX004</code></td><td>Juan Dela Cruz</td><td>Dr. Reyes</td><td>Metformin 500mg</td><td>1 tab BID</td><td>30 days</td><td>13 Jun 2026</td><td><span class="bd bd-warning">Pending</span></td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ TRIAGE ══ -->
+<div id="triage-page" class="page">
+  <div class="ph"><div><h2>Triage / Vitals</h2><p>Record and monitor patient vitals on arrival</p></div><button class="btn btn-primary" onclick="openM('triage-modal')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Record Vitals</button></div>
+  <div class="g4" style="margin-bottom:16px">
+    <div class="sc"><div class="si" style="background:rgba(239,68,68,.1);color:var(--danger)"><svg viewBox="0 0 24 24"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"/></svg></div><div><div class="sc-val">1</div><div class="sc-lbl">Red (Critical)</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(245,158,11,.1);color:var(--warning)"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div><div><div class="sc-val">2</div><div class="sc-lbl">Yellow (Urgent)</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(16,185,129,.1);color:var(--success)"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></div><div><div class="sc-val">5</div><div class="sc-lbl">Green (Stable)</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(99,102,241,.1);color:var(--info)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg></div><div><div class="sc-val">0</div><div class="sc-lbl">Blue (Deceased)</div></div></div>
+  </div>
+  <div class="tw"><table><thead><tr><th>Patient</th><th>BP</th><th>HR</th><th>Temp</th><th>O2 Sat</th><th>Weight</th><th>Category</th><th>Time</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Juan Dela Cruz</strong></td><td>180/110</td><td>105 bpm</td><td>37.9°C</td><td>91%</td><td>78 kg</td><td><span class="bd bd-danger">Critical</span></td><td>08:12</td></tr>
+    <tr><td><strong>Maria Santos</strong></td><td>145/92</td><td>78 bpm</td><td>36.8°C</td><td>98%</td><td>62 kg</td><td><span class="bd bd-warning">Urgent</span></td><td>08:45</td></tr>
+    <tr><td><strong>Ana Reyes</strong></td><td>120/80</td><td>72 bpm</td><td>36.5°C</td><td>99%</td><td>55 kg</td><td><span class="bd bd-success">Stable</span></td><td>09:10</td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ DOCTORS ══ -->
+<div id="doctors-page" class="page">
+  <div class="ph"><div><h2>Doctors</h2><p>Physician profiles and schedules</p></div><button class="btn btn-primary" onclick="openM('doctor-modal')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Doctor</button></div>
+  <div class="g3">
+    <div class="card" style="text-align:center"><div class="av" style="background:linear-gradient(135deg,var(--accent),var(--accent2));width:56px;height:56px;font-size:20px;margin:0 auto 10px">J</div><h3 style="font-size:14px;margin-bottom:3px">Dr. Jose Reyes</h3><p style="color:var(--accent);font-size:11.5px;font-weight:700;margin-bottom:8px">Internal Medicine</p><p style="font-size:11px;color:var(--g400);margin-bottom:3px">PRC: 0123456</p><p style="font-size:11px;color:var(--g400);margin-bottom:10px">0917-111-0001</p><div style="display:flex;gap:6px;justify-content:center"><span class="bd bd-success">On Duty</span><span class="bd bd-teal">34/mo</span></div><div class="sep"></div><div style="font-size:11px;color:var(--g500)">Mon–Fri 08:00–17:00</div></div>
+    <div class="card" style="text-align:center"><div class="av" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);width:56px;height:56px;font-size:20px;margin:0 auto 10px">M</div><h3 style="font-size:14px;margin-bottom:3px">Dr. Maria Garcia</h3><p style="color:var(--info);font-size:11.5px;font-weight:700;margin-bottom:8px">Pediatrics</p><p style="font-size:11px;color:var(--g400);margin-bottom:3px">PRC: 0234567</p><p style="font-size:11px;color:var(--g400);margin-bottom:10px">0917-111-0002</p><div style="display:flex;gap:6px;justify-content:center"><span class="bd bd-success">On Duty</span><span class="bd bd-info">28/mo</span></div><div class="sep"></div><div style="font-size:11px;color:var(--g500)">Mon–Sat 09:00–16:00</div></div>
+    <div class="card" style="text-align:center"><div class="av" style="background:linear-gradient(135deg,#f59e0b,#fbbf24);width:56px;height:56px;font-size:20px;margin:0 auto 10px">A</div><h3 style="font-size:14px;margin-bottom:3px">Dr. Antonio Lim</h3><p style="color:var(--warning);font-size:11.5px;font-weight:700;margin-bottom:8px">Cardiology</p><p style="font-size:11px;color:var(--g400);margin-bottom:3px">PRC: 0345678</p><p style="font-size:11px;color:var(--g400);margin-bottom:10px">0917-111-0003</p><div style="display:flex;gap:6px;justify-content:center"><span class="bd bd-gray">Off Duty</span><span class="bd bd-warning">26/mo</span></div><div class="sep"></div><div style="font-size:11px;color:var(--g500)">Tue, Thu, Sat 08:00–14:00</div></div>
+  </div>
+</div>
+
+<!-- ══ EMERGENCY ══ -->
+<div id="emergency-page" class="page">
+  <div class="ph"><div><h2>Emergency / ER</h2><p>Active emergency cases and triage</p></div><button class="btn btn-primary" onclick="openM('er-modal')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New ER Case</button></div>
+  <div class="alert al-danger"><svg viewBox="0 0 24 24"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"/></svg><div><strong>2 Active Critical Cases</strong> — Immediate physician attention required.</div></div>
+  <div class="g3" style="margin-bottom:16px">
+    <div class="sc"><div class="si" style="background:rgba(239,68,68,.1);color:var(--danger)"><svg viewBox="0 0 24 24"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"/></svg></div><div><div class="sc-val">2</div><div class="sc-lbl">Active ER Cases</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(245,158,11,.1);color:var(--warning)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div><div><div class="sc-val">1</div><div class="sc-lbl">Awaiting Doctor</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(16,185,129,.1);color:var(--success)"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></div><div><div class="sc-val">8</div><div class="sc-lbl">Resolved Today</div></div></div>
+  </div>
+  <div class="tw"><table><thead><tr><th>Case ID</th><th>Patient</th><th>Complaint</th><th>BP</th><th>O2</th><th>Doctor</th><th>Arrived</th><th>Priority</th></tr></thead>
+  <tbody>
+    <tr><td><code>ER001</code></td><td><strong>Juan Dela Cruz</strong></td><td>Chest pain, dizziness</td><td>180/110</td><td>91%</td><td>Dr. Lim</td><td>08:05</td><td><span class="bd bd-danger">Critical</span></td></tr>
+    <tr><td><code>ER002</code></td><td><strong>Unknown M/50s</strong></td><td>Road accident trauma</td><td>90/60</td><td>88%</td><td>Unassigned</td><td>09:32</td><td><span class="bd bd-danger">Critical</span></td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ INPATIENT ══ -->
+<div id="inpatient-page" class="page">
+  <div class="ph"><div><h2>Inpatient / Wards</h2><p>Bed allocation and patient admissions</p></div><button class="btn btn-primary" onclick="openM('admission-modal')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Admission</button></div>
+  <div class="g4" style="margin-bottom:16px">
+    <div class="sc"><div class="si" style="background:rgba(14,165,160,.1);color:var(--accent)"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div><div class="sc-val">68</div><div class="sc-lbl">Total Beds</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(239,68,68,.1);color:var(--danger)"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div><div class="sc-val">52</div><div class="sc-lbl">Occupied</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(16,185,129,.1);color:var(--success)"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></div><div><div class="sc-val">16</div><div class="sc-lbl">Available</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(245,158,11,.1);color:var(--warning)"><svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg></div><div><div class="sc-val">76%</div><div class="sc-lbl">Occupancy</div></div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="ch"><h3>General Ward A</h3><span class="bd bd-warning">70% · 14/20</span></div><div class="pb" style="margin-bottom:14px"><div class="pb-fill" style="width:70%;background:var(--accent)"></div></div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px" id="ward-a"></div></div>
+    <div class="card"><div class="ch"><h3>General Ward B</h3><span class="bd bd-danger">90% · 18/20</span></div><div class="pb" style="margin-bottom:14px"><div class="pb-fill" style="width:90%;background:var(--danger)"></div></div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px" id="ward-b"></div></div>
+    <div class="card"><div class="ch"><h3>ICU</h3><span class="bd bd-danger">62% · 5/8</span></div><div class="pb" style="margin-bottom:14px"><div class="pb-fill" style="width:62%;background:var(--danger)"></div></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px" id="ward-icu"></div></div>
+    <div class="card"><div class="ch"><h3>Pediatric Ward</h3><span class="bd bd-info">60% · 9/15</span></div><div class="pb" style="margin-bottom:14px"><div class="pb-fill" style="width:60%;background:var(--info)"></div></div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px" id="ward-ped"></div></div>
+  </div>
+</div>
+
+<!-- ══ SURGERY ══ -->
+<div id="surgery-page" class="page">
+  <div class="ph"><div><h2>Surgery / OT</h2><p>Operating theatre schedule and surgical cases</p></div><button class="btn btn-primary" onclick="openM('surgery-modal')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Schedule Surgery</button></div>
+  <div class="g3" style="margin-bottom:16px">
+    <div class="sc"><div class="si" style="background:rgba(239,68,68,.1);color:var(--danger)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div><div><div class="sc-val">1</div><div class="sc-lbl">In Progress</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(245,158,11,.1);color:var(--warning)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="sc-val">3</div><div class="sc-lbl">Scheduled Today</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(16,185,129,.1);color:var(--success)"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></div><div><div class="sc-val">5</div><div class="sc-lbl">Completed This Week</div></div></div>
+  </div>
+  <div class="tw"><table><thead><tr><th>OR ID</th><th>Patient</th><th>Procedure</th><th>Surgeon</th><th>OT Room</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><code>OR001</code></td><td>Elena Flores</td><td>Appendectomy</td><td>Dr. Reyes</td><td>OT-1</td><td>13 Jun 2026</td><td>07:00</td><td><span class="bd bd-info">In Progress</span></td></tr>
+    <tr><td><code>OR002</code></td><td>Ramon Villanueva</td><td>Cholecystectomy</td><td>Dr. Santos</td><td>OT-2</td><td>13 Jun 2026</td><td>10:00</td><td><span class="bd bd-warning">Scheduled</span></td></tr>
+    <tr><td><code>OR003</code></td><td>Cora Mendoza</td><td>C-Section</td><td>Dr. Garcia</td><td>OT-1</td><td>13 Jun 2026</td><td>14:00</td><td><span class="bd bd-warning">Scheduled</span></td></tr>
+    <tr><td><code>OR004</code></td><td>Pedro Santos</td><td>Hernia Repair</td><td>Dr. Reyes</td><td>OT-3</td><td>14 Jun 2026</td><td>08:00</td><td><span class="bd bd-gray">Upcoming</span></td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ LABORATORY ══ -->
+<div id="laboratory-page" class="page">
+  <div class="ph"><div><h2>Laboratory</h2><p>Lab test requests and results</p></div><button class="btn btn-primary" onclick="openM('lab-modal')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Request Test</button></div>
+  <div class="tw"><table><thead><tr><th>Test ID</th><th>Patient</th><th>Test Type</th><th>Requested By</th><th>Urgency</th><th>Date</th><th>Status</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td><code>L001</code></td><td>Maria Santos</td><td>CBC</td><td>Dr. Jose Reyes</td><td><span class="bd bd-gray">Routine</span></td><td>13 Jun 2026</td><td><span class="bd bd-success">Completed</span></td><td><strong style="color:var(--success)">Normal</strong></td></tr>
+    <tr><td><code>L002</code></td><td>Roberto Cruz</td><td>Lipid Profile</td><td>Dr. Antonio Lim</td><td><span class="bd bd-warning">Urgent</span></td><td>13 Jun 2026</td><td><span class="bd bd-warning">Pending</span></td><td>—</td></tr>
+    <tr><td><code>L003</code></td><td>Juan Dela Cruz</td><td>Blood Chemistry</td><td>Dr. Jose Reyes</td><td><span class="bd bd-danger">STAT</span></td><td>13 Jun 2026</td><td><span class="bd bd-info">In Progress</span></td><td>—</td></tr>
+    <tr><td><code>L004</code></td><td>Ana Reyes</td><td>Urinalysis</td><td>Dr. Maria Garcia</td><td><span class="bd bd-gray">Routine</span></td><td>12 Jun 2026</td><td><span class="bd bd-success">Completed</span></td><td><strong style="color:var(--warning)">Abnormal</strong></td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ RADIOLOGY ══ -->
+<div id="radiology-page" class="page">
+  <div class="ph"><div><h2>Radiology / X-Ray</h2><p>Imaging requests and diagnostic results</p></div><button class="btn btn-primary" onclick="toast('Imaging request created!','success')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Request</button></div>
+  <div class="tw"><table><thead><tr><th>ID</th><th>Patient</th><th>Imaging Type</th><th>Body Part</th><th>Requested By</th><th>Date</th><th>Status</th><th>Findings</th></tr></thead>
+  <tbody>
+    <tr><td><code>XR001</code></td><td>Maria Santos</td><td>Chest X-Ray</td><td>Chest</td><td>Dr. Reyes</td><td>13 Jun 2026</td><td><span class="bd bd-success">Done</span></td><td>No acute findings</td></tr>
+    <tr><td><code>XR002</code></td><td>Juan Dela Cruz</td><td>ECG / 12-Lead</td><td>Heart</td><td>Dr. Lim</td><td>13 Jun 2026</td><td><span class="bd bd-warning">Pending</span></td><td>—</td></tr>
+    <tr><td><code>CT001</code></td><td>Elena Flores</td><td>CT Abdomen</td><td>Abdomen</td><td>Dr. Reyes</td><td>12 Jun 2026</td><td><span class="bd bd-success">Done</span></td><td>Appendicitis confirmed</td></tr>
+    <tr><td><code>US001</code></td><td>Ana Reyes</td><td>Ultrasound</td><td>Pelvis</td><td>Dr. Garcia</td><td>12 Jun 2026</td><td><span class="bd bd-success">Done</span></td><td>Normal fetal development</td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ BLOOD BANK ══ -->
+<div id="bloodbank-page" class="page">
+  <div class="ph"><div><h2>Blood Bank</h2><p>Blood inventory and transfusion management</p></div><button class="btn btn-primary" onclick="toast('Blood donation recorded!','success')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Record Donation</button></div>
+  <div class="g4" style="margin-bottom:16px">
+    <div class="sc"><div class="si" style="background:rgba(239,68,68,.1);color:var(--danger)"><svg viewBox="0 0 24 24"><path d="M12 2C6 8 4 12 4 15a8 8 0 0 0 16 0c0-3-2-7-8-13z"/></svg></div><div><div class="sc-val">48</div><div class="sc-lbl">Total Units</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(245,158,11,.1);color:var(--warning)"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div><div><div class="sc-val">3</div><div class="sc-lbl">Low Stock Types</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(16,185,129,.1);color:var(--success)"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></div><div><div class="sc-val">12</div><div class="sc-lbl">Donors This Month</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(99,102,241,.1);color:var(--info)"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div><div class="sc-val">5</div><div class="sc-lbl">Transfusions Today</div></div></div>
+  </div>
+  <div class="tw"><table><thead><tr><th>Blood Type</th><th>Units Available</th><th>Expiring Soon</th><th>Last Received</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><strong>A+</strong></td><td>12</td><td>2</td><td>10 Jun 2026</td><td><span class="bd bd-success">Good</span></td></tr>
+    <tr><td><strong>A-</strong></td><td>3</td><td>0</td><td>05 Jun 2026</td><td><span class="bd bd-warning">LOW</span></td></tr>
+    <tr><td><strong>B+</strong></td><td>8</td><td>1</td><td>12 Jun 2026</td><td><span class="bd bd-success">Good</span></td></tr>
+    <tr><td><strong>B-</strong></td><td>2</td><td>0</td><td>01 Jun 2026</td><td><span class="bd bd-danger">CRITICAL</span></td></tr>
+    <tr><td><strong>O+</strong></td><td>15</td><td>3</td><td>13 Jun 2026</td><td><span class="bd bd-success">Good</span></td></tr>
+    <tr><td><strong>O-</strong></td><td>4</td><td>1</td><td>08 Jun 2026</td><td><span class="bd bd-warning">LOW</span></td></tr>
+    <tr><td><strong>AB+</strong></td><td>3</td><td>0</td><td>07 Jun 2026</td><td><span class="bd bd-warning">LOW</span></td></tr>
+    <tr><td><strong>AB-</strong></td><td>1</td><td>0</td><td>02 Jun 2026</td><td><span class="bd bd-danger">CRITICAL</span></td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ DISCHARGE ══ -->
+<div id="discharge-page" class="page">
+  <div class="ph"><div><h2>Discharge Management</h2><p>Process and track patient discharges</p></div><button class="btn btn-primary" onclick="toast('Discharge processed!','success')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Process Discharge</button></div>
+  <div class="tw"><table><thead><tr><th>Patient</th><th>Ward</th><th>Admitted</th><th>Discharge Date</th><th>Days</th><th>Doctor</th><th>Outcome</th><th>Billing</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Maria Santos</strong></td><td>Gen Ward A</td><td>01 Jun 2026</td><td>10 Jun 2026</td><td>9</td><td>Dr. Reyes</td><td><span class="bd bd-success">Improved</span></td><td><span class="bd bd-success">Paid</span></td></tr>
+    <tr><td><strong>Juan Dela Cruz</strong></td><td>Gen Ward B</td><td>28 May 2026</td><td>08 Jun 2026</td><td>11</td><td>Dr. Reyes</td><td><span class="bd bd-success">Cured</span></td><td><span class="bd bd-success">Paid</span></td></tr>
+    <tr><td><strong>Ana Reyes</strong></td><td>Maternity</td><td>05 Jun 2026</td><td>09 Jun 2026</td><td>4</td><td>Dr. Garcia</td><td><span class="bd bd-success">Improved</span></td><td><span class="bd bd-warning">Partial</span></td></tr>
+    <tr><td><strong>Elena Rodriguez</strong></td><td>ICU</td><td>25 May 2026</td><td>06 Jun 2026</td><td>12</td><td>Dr. Reyes</td><td><span class="bd bd-success">Cured</span></td><td><span class="bd bd-danger">Unpaid</span></td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ PHARMACY ══ -->
+<div id="pharmacy-page" class="page">
+  <div class="ph"><div><h2>Pharmacy</h2><p>Medicine dispensing and inventory</p></div><button class="btn btn-primary" onclick="openM('medicine-modal')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Medicine</button></div>
+  <div class="alert al-warn"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div>2 medicines below minimum stock. Call supplier: <strong>0704393624</strong></div></div>
+  <div class="tw"><table><thead><tr><th>ID</th><th>Medicine</th><th>Category</th><th>Stock</th><th>Min</th><th>Price</th><th>Expiry</th><th>Supplier</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><code>M001</code></td><td><strong>Amoxicillin 500mg</strong></td><td><span class="bd bd-info">Antibiotic</span></td><td>250</td><td>50</td><td>₱12.50</td><td>01 Mar 2027</td><td>UniLab</td><td><span class="bd bd-success">Good</span></td></tr>
+    <tr style="background:rgba(245,158,11,.04)"><td><code>M002</code></td><td><strong>Paracetamol 500mg</strong></td><td><span class="bd bd-teal">Analgesic</span></td><td><strong style="color:var(--danger)">18</strong></td><td>100</td><td>₱3.50</td><td>15 Jun 2027</td><td>UniLab</td><td><span class="bd bd-danger">LOW</span></td></tr>
+    <tr style="background:rgba(245,158,11,.04)"><td><code>M003</code></td><td><strong>Amlodipine 5mg</strong></td><td><span class="bd bd-warning">Antihypertensive</span></td><td>20</td><td>30</td><td>₱15.00</td><td><strong style="color:var(--warning)">20 Jan 2027</strong></td><td>Pfizer</td><td><span class="bd bd-warning">EXPIRING</span></td></tr>
+    <tr><td><code>M004</code></td><td><strong>Metformin 500mg</strong></td><td><span class="bd bd-info">Antidiabetic</span></td><td>180</td><td>40</td><td>₱8.00</td><td>10 Sep 2027</td><td>Novartis</td><td><span class="bd bd-success">Good</span></td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ INVENTORY ══ -->
+<div id="inventory-page" class="page">
+  <div class="ph"><div><h2>Inventory</h2><p>Medical supplies and equipment tracking</p></div><button class="btn btn-primary" onclick="toast('Item added!','success')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Item</button></div>
+  <div class="tw"><table><thead><tr><th>ID</th><th>Item</th><th>Category</th><th>Qty</th><th>Unit</th><th>Location</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><code>I001</code></td><td><strong>Surgical Gloves (L)</strong></td><td>PPE</td><td>500</td><td>Pairs</td><td>Storage A</td><td><span class="bd bd-success">Sufficient</span></td></tr>
+    <tr><td><code>I002</code></td><td><strong>N95 Masks</strong></td><td>PPE</td><td>48</td><td>Pcs</td><td>Storage A</td><td><span class="bd bd-warning">LOW</span></td></tr>
+    <tr><td><code>I003</code></td><td><strong>IV Catheters 18G</strong></td><td>IV Supplies</td><td>200</td><td>Pcs</td><td>Storage B</td><td><span class="bd bd-success">Sufficient</span></td></tr>
+    <tr><td><code>I004</code></td><td><strong>Syringes 5mL</strong></td><td>Injectables</td><td>800</td><td>Pcs</td><td>Storage B</td><td><span class="bd bd-success">Sufficient</span></td></tr>
+    <tr><td><code>I005</code></td><td><strong>Oxygen Tanks</strong></td><td>Equipment</td><td>12</td><td>Tanks</td><td>Storage C</td><td><span class="bd bd-warning">LOW</span></td></tr>
+    <tr><td><code>I006</code></td><td><strong>BP Monitor</strong></td><td>Equipment</td><td>15</td><td>Units</td><td>Various Wards</td><td><span class="bd bd-success">Good</span></td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ SUPPLIERS ══ -->
+<div id="suppliers-page" class="page">
+  <div class="ph"><div><h2>Suppliers</h2><p>Vendor and purchase order management</p></div><button class="btn btn-primary" onclick="toast('Supplier added!','success')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Supplier</button></div>
+  <div class="tw"><table><thead><tr><th>ID</th><th>Supplier</th><th>Contact</th><th>Phone</th><th>Category</th><th>Last Order</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><code>S001</code></td><td><strong>UniLab Philippines</strong></td><td>Jose Bautista</td><td>02-8888-1234</td><td>Pharmaceuticals</td><td>10 Jun 2026</td><td><span class="bd bd-success">Active</span></td></tr>
+    <tr><td><code>S002</code></td><td><strong>Pfizer Philippines</strong></td><td>Maria Lim</td><td>02-8888-5678</td><td>Branded Medicines</td><td>05 Jun 2026</td><td><span class="bd bd-success">Active</span></td></tr>
+    <tr><td><code>S003</code></td><td><strong>Novartis AG</strong></td><td>Carlos Santos</td><td>02-8777-9012</td><td>Pharmaceuticals</td><td>01 Jun 2026</td><td><span class="bd bd-success">Active</span></td></tr>
+    <tr><td><code>S004</code></td><td><strong>MedTech Supplies</strong></td><td>Ana Villanueva</td><td>02-8666-3456</td><td>Medical Supplies</td><td>08 Jun 2026</td><td><span class="bd bd-success">Active</span></td></tr>
+    <tr><td><code>S005</code></td><td><strong>OrthoMed Corp</strong></td><td>Ramon Cruz</td><td>02-8555-7890</td><td>Equipment</td><td>25 May 2026</td><td><span class="bd bd-warning">Review</span></td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ BILLING ══ -->
+<div id="billing-page" class="page">
+  <div class="ph"><div><h2>Billing</h2><p>Invoice and payment management</p></div><button class="btn btn-primary" onclick="openM('billing-modal')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Invoice</button></div>
+  <div class="g3" style="margin-bottom:16px">
+    <div class="sc"><div class="si" style="background:rgba(16,185,129,.1);color:var(--success)"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="sc-val">₱250K</div><div class="sc-lbl">Total Revenue</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(245,158,11,.1);color:var(--warning)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div><div class="sc-val">₱85K</div><div class="sc-lbl">Outstanding</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(14,165,160,.1);color:var(--accent)"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></div><div><div class="sc-val">74.6%</div><div class="sc-lbl">Collection Rate</div></div></div>
+  </div>
+  <div class="tw"><table><thead><tr><th>Invoice</th><th>Patient</th><th>Services</th><th>Amount</th><th>Paid</th><th>Balance</th><th>Status</th><th>Date</th></tr></thead>
+  <tbody>
+    <tr><td><code>INV-001</code></td><td>Maria Santos</td><td>Consultation + CBC</td><td>₱2,500</td><td>₱2,500</td><td>₱0</td><td><span class="bd bd-success">Paid</span></td><td>10 Jun 2026</td></tr>
+    <tr><td><code>INV-002</code></td><td>Roberto Cruz</td><td>Cardiology + ECG</td><td>₱5,800</td><td>₱0</td><td>₱5,800</td><td><span class="bd bd-danger">Unpaid</span></td><td>11 Jun 2026</td></tr>
+    <tr><td><code>INV-003</code></td><td>Ana Reyes</td><td>Maternity (4 days)</td><td>₱18,000</td><td>₱10,000</td><td>₱8,000</td><td><span class="bd bd-warning">Partial</span></td><td>09 Jun 2026</td></tr>
+    <tr><td><code>INV-004</code></td><td>Juan Dela Cruz</td><td>Emergency + ICU</td><td>₱25,000</td><td>₱0</td><td>₱25,000</td><td><span class="bd bd-danger">Unpaid</span></td><td>13 Jun 2026</td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ INSURANCE ══ -->
+<div id="insurance-page" class="page">
+  <div class="ph"><div><h2>Insurance / HMO</h2><p>Claims and coverage management</p></div><button class="btn btn-primary" onclick="toast('Claim submitted!','success')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Claim</button></div>
+  <div class="tw"><table><thead><tr><th>Claim ID</th><th>Patient</th><th>Provider</th><th>Coverage</th><th>Claimed</th><th>Approved</th><th>Date</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><code>C001</code></td><td>Maria Santos</td><td>PhilHealth</td><td>Hospitalization</td><td>₱15,000</td><td>₱12,000</td><td>11 Jun 2026</td><td><span class="bd bd-success">Approved</span></td></tr>
+    <tr><td><code>C002</code></td><td>Roberto Cruz</td><td>Maxicare</td><td>Consultation</td><td>₱2,500</td><td>—</td><td>12 Jun 2026</td><td><span class="bd bd-warning">Pending</span></td></tr>
+    <tr><td><code>C003</code></td><td>Ana Reyes</td><td>Medicard</td><td>Maternity</td><td>₱18,000</td><td>₱14,000</td><td>10 Jun 2026</td><td><span class="bd bd-success">Approved</span></td></tr>
+    <tr><td><code>C004</code></td><td>Elena Flores</td><td>PhilHealth</td><td>Surgery</td><td>₱35,000</td><td>—</td><td>13 Jun 2026</td><td><span class="bd bd-info">Under Review</span></td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ PAYROLL ══ -->
+<div id="payroll-page" class="page">
+  <div class="ph"><div><h2>Payroll</h2><p>Staff salary and compensation management</p></div><button class="btn btn-primary" onclick="toast('Payroll processed!','success')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Process Payroll</button></div>
+  <div class="g3" style="margin-bottom:16px">
+    <div class="sc"><div class="si" style="background:rgba(16,185,129,.1);color:var(--success)"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div><div class="sc-val">₱485K</div><div class="sc-lbl">Monthly Payroll</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(99,102,241,.1);color:var(--info)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div><div class="sc-val">24</div><div class="sc-lbl">Total Staff</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(245,158,11,.1);color:var(--warning)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div><div><div class="sc-val">3</div><div class="sc-lbl">Pending Approval</div></div></div>
+  </div>
+  <div class="tw"><table><thead><tr><th>Staff</th><th>Role</th><th>Dept</th><th>Basic Pay</th><th>Allowances</th><th>Deductions</th><th>Net Pay</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Ana Villanueva</strong></td><td>Head Nurse</td><td>General Ward</td><td>₱35,000</td><td>₱5,000</td><td>₱4,200</td><td>₱35,800</td><td><span class="bd bd-success">Paid</span></td></tr>
+    <tr><td><strong>Carlos Mendoza</strong></td><td>Staff Nurse</td><td>Emergency</td><td>₱28,000</td><td>₱3,500</td><td>₱3,360</td><td>₱28,140</td><td><span class="bd bd-success">Paid</span></td></tr>
+    <tr><td><strong>Lorna Bautista</strong></td><td>Lab Tech</td><td>Laboratory</td><td>₱26,000</td><td>₱2,500</td><td>₱3,120</td><td>₱25,380</td><td><span class="bd bd-warning">Pending</span></td></tr>
+    <tr><td><strong>Rico Torres</strong></td><td>Pharmacist</td><td>Pharmacy</td><td>₱32,000</td><td>₱3,000</td><td>₱3,840</td><td>₱31,160</td><td><span class="bd bd-warning">On Leave</span></td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ STAFF ══ -->
+<div id="staff-page" class="page">
+  <div class="ph"><div><h2>Staff / HR</h2><p>Employee records, roles and shifts</p></div><button class="btn btn-primary" onclick="openM('staff-modal')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Staff</button></div>
+  <div class="tw"><table><thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Department</th><th>Shift</th><th>Hire Date</th><th>Salary</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><code>ST001</code></td><td><strong>Ana Villanueva</strong></td><td>Head Nurse</td><td>General Ward</td><td>Morning</td><td>15 Jan 2020</td><td>₱35,000</td><td><span class="bd bd-success">Active</span></td></tr>
+    <tr><td><code>ST002</code></td><td><strong>Carlos Mendoza</strong></td><td>Staff Nurse</td><td>Emergency</td><td>Night</td><td>03 Mar 2022</td><td>₱28,000</td><td><span class="bd bd-success">Active</span></td></tr>
+    <tr><td><code>ST003</code></td><td><strong>Lorna Bautista</strong></td><td>Lab Technician</td><td>Laboratory</td><td>Morning</td><td>20 Jun 2021</td><td>₱26,000</td><td><span class="bd bd-success">Active</span></td></tr>
+    <tr><td><code>ST004</code></td><td><strong>Rico Torres</strong></td><td>Pharmacist</td><td>Pharmacy</td><td>Morning</td><td>11 Sep 2019</td><td>₱32,000</td><td><span class="bd bd-warning">On Leave</span></td></tr>
+    <tr><td><code>ST005</code></td><td><strong>Grace Navarro</strong></td><td>Radiographer</td><td>Radiology</td><td>Afternoon</td><td>07 Feb 2023</td><td>₱30,000</td><td><span class="bd bd-success">Active</span></td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ AMBULANCE ══ -->
+<div id="ambulance-page" class="page">
+  <div class="ph"><div><h2>Ambulance</h2><p>Fleet management and dispatch</p></div><button class="btn btn-primary" onclick="toast('Dispatch created!','success')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Dispatch</button></div>
+  <div class="g4" style="margin-bottom:16px">
+    <div class="sc"><div class="si" style="background:rgba(14,165,160,.1);color:var(--accent)"><svg viewBox="0 0 24 24"><rect x="1" y="9" width="22" height="11" rx="1"/><path d="M23 9l-2-5H3L1 9"/><circle cx="7" cy="20" r="2"/><circle cx="17" cy="20" r="2"/></svg></div><div><div class="sc-val">6</div><div class="sc-lbl">Total Units</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(16,185,129,.1);color:var(--success)"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></div><div><div class="sc-val">4</div><div class="sc-lbl">Available</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(245,158,11,.1);color:var(--warning)"><svg viewBox="0 0 24 24"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"/></svg></div><div><div class="sc-val">2</div><div class="sc-lbl">On Dispatch</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(99,102,241,.1);color:var(--info)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div><div><div class="sc-val">8</div><div class="sc-lbl">Trips Today</div></div></div>
+  </div>
+  <div class="tw"><table><thead><tr><th>Unit</th><th>Plate</th><th>Driver</th><th>Status</th><th>Last Trip</th><th>Fuel</th></tr></thead>
+  <tbody>
+    <tr><td><strong>AMB-01</strong></td><td>MMC-001</td><td>Pedro Ramos</td><td><span class="bd bd-warning">On Route</span></td><td>13 Jun 08:30</td><td>85%</td></tr>
+    <tr><td><strong>AMB-02</strong></td><td>MMC-002</td><td>Jose Cruz</td><td><span class="bd bd-success">Available</span></td><td>13 Jun 07:10</td><td>92%</td></tr>
+    <tr><td><strong>AMB-03</strong></td><td>MMC-003</td><td>Ramon Santos</td><td><span class="bd bd-warning">On Route</span></td><td>13 Jun 09:05</td><td>70%</td></tr>
+    <tr><td><strong>AMB-04</strong></td><td>MMC-004</td><td>Carlos Flores</td><td><span class="bd bd-success">Available</span></td><td>12 Jun 22:15</td><td>95%</td></tr>
+    <tr><td><strong>AMB-05</strong></td><td>MMC-005</td><td>Mario Lim</td><td><span class="bd bd-danger">Maintenance</span></td><td>11 Jun 14:00</td><td>60%</td></tr>
+    <tr><td><strong>AMB-06</strong></td><td>MMC-006</td><td>Tony Reyes</td><td><span class="bd bd-success">Available</span></td><td>13 Jun 06:45</td><td>88%</td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ MORTUARY ══ -->
+<div id="mortuary-page" class="page">
+  <div class="ph"><div><h2>Mortuary</h2><p>Deceased patient management and records</p></div><button class="btn btn-primary" onclick="toast('Record created','success')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Record</button></div>
+  <div class="g3" style="margin-bottom:16px">
+    <div class="sc"><div class="si" style="background:rgba(99,102,241,.1);color:var(--info)"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><div><div class="sc-val">8</div><div class="sc-lbl">Capacity</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(239,68,68,.1);color:var(--danger)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg></div><div><div class="sc-val">2</div><div class="sc-lbl">Currently Occupied</div></div></div>
+    <div class="sc"><div class="si" style="background:rgba(16,185,129,.1);color:var(--success)"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></div><div><div class="sc-val">6</div><div class="sc-lbl">Available Chambers</div></div></div>
+  </div>
+  <div class="tw"><table><thead><tr><th>ID</th><th>Deceased</th><th>Age</th><th>Date of Death</th><th>Cause</th><th>Next of Kin</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><code>M001</code></td><td><strong>Fernando Bautista</strong></td><td>74</td><td>12 Jun 2026</td><td>Cardiac Arrest</td><td>Lourdes Bautista</td><td><span class="bd bd-warning">Awaiting Claim</span></td></tr>
+    <tr><td><code>M002</code></td><td><strong>Natividad Cruz</strong></td><td>88</td><td>11 Jun 2026</td><td>Multiple Organ Failure</td><td>Roberto Cruz Jr.</td><td><span class="bd bd-info">Embalming</span></td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- ══ REPORTS ══ -->
+<div id="reports-page" class="page">
+  <div class="ph"><div><h2>Reports & Analytics</h2><p>Clinical and financial performance</p></div><button class="btn btn-primary" onclick="toast('Report exported!','success')"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export PDF</button></div>
+  <div class="g2">
+    <div class="card"><div class="ch"><h3>Patient Summary</h3></div>
+      <div style="display:flex;flex-direction:column;gap:9px;font-size:12.5px">
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--g100)"><span style="color:var(--g500)">Total Patients</span><strong>427</strong></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--g100)"><span style="color:var(--g500)">New This Month</span><strong style="color:var(--success)">+42</strong></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--g100)"><span style="color:var(--g500)">Active Cases</span><strong style="color:var(--warning)">156</strong></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0"><span style="color:var(--g500)">Recovered</span><strong style="color:var(--success)">271</strong></div>
+      </div>
+    </div>
+    <div class="card"><div class="ch"><h3>Financial Summary</h3></div>
+      <div style="display:flex;flex-direction:column;gap:9px;font-size:12.5px">
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--g100)"><span style="color:var(--g500)">Total Revenue</span><strong style="color:var(--success)">₱250,000</strong></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--g100)"><span style="color:var(--g500)">This Month</span><strong>₱42,500</strong></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--g100)"><span style="color:var(--g500)">Outstanding</span><strong style="color:var(--danger)">₱85,000</strong></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0"><span style="color:var(--g500)">Collection Rate</span><strong>74.6%</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="card mt"><div class="ch"><h3>Doctor Performance</h3></div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>Dr. Jose Reyes — Internal Medicine</span><strong>34 appts</strong></div><div class="pb"><div class="pb-fill" style="width:68%;background:linear-gradient(90deg,var(--accent),var(--accent2))"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>Dr. Maria Garcia — Pediatrics</span><strong>28 appts</strong></div><div class="pb"><div class="pb-fill" style="width:56%;background:linear-gradient(90deg,#6366f1,#8b5cf6)"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>Dr. Antonio Lim — Cardiology</span><strong>26 appts</strong></div><div class="pb"><div class="pb-fill" style="width:52%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SETTINGS ══ -->
+<div id="settings-page" class="page">
+  <div class="ph"><div><h2>Settings</h2><p>System configuration and preferences</p></div><button class="btn btn-primary" onclick="toast('Settings saved!','success')"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg>Save Changes</button></div>
+  <div class="g2">
+    <div class="card"><div class="ch"><h3>Clinic Information</h3></div>
+      <div class="fg"><label>Clinic Name</label><input type="text" value="Maya Medical Clinic"></div>
+      <div class="fg"><label>Address</label><input type="text" value="123 Health Street, Manila, Philippines"></div>
+      <div class="fr"><div class="fg"><label>Phone</label><input type="text" value="0704393624"></div><div class="fg"><label>Email</label><input type="email" value="admin@maya.ph"></div></div>
+      <div class="fg"><label>Tax ID / PhilHealth No.</label><input type="text" value="MMC-2026-001234"></div>
+    </div>
+    <div class="card"><div class="ch"><h3>System Preferences</h3></div>
+      <div class="fg"><label>Currency</label><select><option>Philippine Peso (₱)</option><option>US Dollar ($)</option></select></div>
+      <div class="fg"><label>Date Format</label><select><option>DD MMM YYYY</option><option>MM/DD/YYYY</option><option>YYYY-MM-DD</option></select></div>
+      <div class="fg"><label>Time Zone</label><select><option>Asia/Manila (UTC+8)</option><option>UTC</option></select></div>
+      <div class="fg"><label>Low Stock Threshold Default</label><input type="number" value="50"></div>
+    </div>
+    <div class="card"><div class="ch"><h3>User Accounts</h3></div>
+      <div class="tw" style="box-shadow:none;border:none"><table><thead><tr><th>Username</th><th>Role</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>admin</strong></td><td>Super Admin</td><td><span class="bd bd-success">Active</span></td></tr>
+        <tr><td><strong>nurse1</strong></td><td>Head Nurse</td><td><span class="bd bd-success">Active</span></td></tr>
+        <tr><td><strong>pharmacy1</strong></td><td>Pharmacist</td><td><span class="bd bd-warning">Inactive</span></td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card"><div class="ch"><h3>Support</h3></div>
+      <div style="font-size:13px;line-height:2"><strong>Hotline:</strong> 0704393624<br><strong>Email:</strong> support@maya.ph<br><strong>Version:</strong> HMS v2.0.0<br><strong>Last Updated:</strong> 13 Jun 2026</div>
+      <div class="alert al-info mt" style="margin-bottom:0"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div>For technical support or system issues, call <strong>0704393624</strong></div></div>
+    </div>
+  </div>
+</div>
+
+  </div><!-- /ca -->
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- MODALS (abbreviated for space) -->
+<div id="patient-modal" class="mo"><div class="md"><div class="mh"><h2>Register New Patient</h2><button class="close-btn" onclick="closeM('patient-modal')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="mc"><div class="fr"><div class="fg"><label>Full Name *</label><input type="text"></div><div class="fg"><label>Date of Birth *</label><input type="date"></div></div><div class="fr"><div class="fg"><label>Gender *</label><select><option>Select...</option><option>Male</option><option>Female</option></select></div><div class="fg"><label>Blood Type</label><select><option>Select...</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div></div><div class="fr"><div class="fg"><label>Phone *</label><input type="tel"></div><div class="fg"><label>Insurance</label><select><option>None</option><option>PhilHealth</option><option>Maxicare</option><option>Medicard</option></select></div></div><div class="fg"><label>Address</label><textarea></textarea></div></div><div class="mf"><button class="btn btn-ghost" onclick="closeM('patient-modal')">Cancel</button><button class="btn btn-primary" onclick="saveForm('patient-modal','Patient registered!')">Register</button></div></div></div>
+
+<div id="patient-view-modal" class="mo"><div class="md"><div class="mh"><h2>Maria Santos — P001</h2><button class="close-btn" onclick="closeM('patient-view-modal')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="mc"><div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;padding:14px;background:var(--g50);border-radius:12px"><div class="av" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);width:52px;height:52px;font-size:20px">M</div><div><h3 style="font-size:15px;margin-bottom:3px">Maria Santos</h3><div style="font-size:11.5px;color:var(--g400)">P001 · Female · Age 41 · O+ · PhilHealth</div><div style="font-size:11.5px;color:var(--g400);margin-top:1px">📱 0917-123-4567 · 📧 maria@email.com</div></div></div><div class="g4" style="margin-bottom:14px"><div class="vital"><div class="vital-val">145</div><div class="vital-unit">mmHg</div><div class="vital-lbl">Systolic</div></div><div class="vital"><div class="vital-val">78</div><div class="vital-unit">bpm</div><div class="vital-lbl">HR</div></div><div class="vital"><div class="vital-val">36.8</div><div class="vital-unit">°C</div><div class="vital-lbl">Temp</div></div><div class="vital"><div class="vital-val">98%</div><div class="vital-unit">SpO2</div><div class="vital-lbl">O2 Sat</div></div></div><div style="font-size:12.5px;line-height:2"><strong>Diagnosis:</strong> Hypertension Stage 1<br><strong>Medications:</strong> Amlodipine 5mg OD<br><strong>Allergies:</strong> Penicillin, NSAIDs<br><strong>Last Visit:</strong> 13 Jun 2026 — Dr. Jose Reyes</div></div><div class="mf"><button class="btn btn-ghost" onclick="closeM('patient-view-modal')">Close</button><button class="btn btn-primary" onclick="switchPage('emr');closeM('patient-view-modal')">View Records</button></div></div></div>
+
+<div id="appt-modal" class="mo"><div class="md"><div class="mh"><h2>Book Appointment</h2><button class="close-btn" onclick="closeM('appt-modal')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="mc"><div class="fr"><div class="fg"><label>Patient *</label><select><option>Select...</option><option>Maria Santos</option><option>Roberto Cruz</option><option>Ana Reyes</option></select></div><div class="fg"><label>Doctor *</label><select><option>Select...</option><option>Dr. Jose Reyes</option><option>Dr. Maria Garcia</option><option>Dr. Antonio Lim</option></select></div></div><div class="fr"><div class="fg"><label>Date *</label><input type="date"></div><div class="fg"><label>Time *</label><input type="time"></div></div><div class="fr"><div class="fg"><label>Type</label><select><option>Consultation</option><option>Follow-up</option><option>Check-up</option><option>Emergency</option></select></div><div class="fg"><label>Priority</label><select><option>Normal</option><option>Urgent</option><option>Critical</option></select></div></div><div class="fg"><label>Notes</label><textarea></textarea></div></div><div class="mf"><button class="btn btn-ghost" onclick="closeM('appt-modal')">Cancel</button><button class="btn btn-primary" onclick="saveForm('appt-modal','Appointment booked!')">Book</button></div></div></div>
+
+<div id="emr-modal" class="mo"><div class="md"><div class="mh"><h2>New Medical Record</h2><button class="close-btn" onclick="closeM('emr-modal')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="mc"><div class="fr"><div class="fg"><label>Patient *</label><select><option>Select...</option><option>Maria Santos</option><option>Roberto Cruz</option></select></div><div class="fg"><label>Date *</label><input type="date"></div></div><div class="fg"><label>Doctor *</label><input type="text"></div><div class="fg"><label>Diagnosis *</label><input type="text"></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px"><div class="fg" style="margin:0"><label>BP</label><input type="text" placeholder="120/80"></div><div class="fg" style="margin:0"><label>HR</label><input type="number" placeholder="72"></div><div class="fg" style="margin:0"><label>Temp °C</label><input type="number" placeholder="36.5" step="0.1"></div><div class="fg" style="margin:0"><label>O2 %</label><input type="number" placeholder="98"></div></div><div class="fg"><label>Treatment Plan</label><textarea></textarea></div><div class="fg"><label>Clinical Notes</label><textarea></textarea></div></div><div class="mf"><button class="btn btn-ghost" onclick="closeM('emr-modal')">Cancel</button><button class="btn btn-primary" onclick="saveForm('emr-modal','Record saved!')">Save</button></div></div></div>
+
+<div id="rx-modal" class="mo"><div class="md"><div class="mh"><h2>New Prescription</h2><button class="close-btn" onclick="closeM('rx-modal')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="mc"><div class="fr"><div class="fg"><label>Patient *</label><select><option>Select...</option><option>Maria Santos</option><option>Roberto Cruz</option><option>Ana Reyes</option></select></div><div class="fg"><label>Doctor *</label><select><option>Select...</option><option>Dr. Jose Reyes</option><option>Dr. Maria Garcia</option><option>Dr. Antonio Lim</option></select></div></div><div class="fg"><label>Medicine *</label><input type="text" placeholder="Generic name + dosage"></div><div class="fr"><div class="fg"><label>Dosage Instruction</label><input type="text" placeholder="e.g. 1 tab OD"></div><div class="fg"><label>Duration</label><input type="text" placeholder="e.g. 30 days"></div></div><div class="fg"><label>Notes / Warnings</label><textarea placeholder="Special instructions, allergies to watch..."></textarea></div></div><div class="mf"><button class="btn btn-ghost" onclick="closeM('rx-modal')">Cancel</button><button class="btn btn-primary" onclick="saveForm('rx-modal','Prescription issued!')">Issue Rx</button></div></div></div>
+
+<div id="triage-modal" class="mo"><div class="md"><div class="mh"><h2>Record Patient Vitals</h2><button class="close-btn" onclick="closeM('triage-modal')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="mc"><div class="fg"><label>Patient *</label><select><option>Select...</option><option>Maria Santos</option><option>Roberto Cruz</option><option>Ana Reyes</option></select></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px"><div class="fg" style="margin:0"><label>BP (mmHg)</label><input type="text" placeholder="120/80"></div><div class="fg" style="margin:0"><label>Heart Rate</label><input type="number" placeholder="72 bpm"></div><div class="fg" style="margin:0"><label>Temp (°C)</label><input type="number" placeholder="36.5" step="0.1"></div><div class="fg" style="margin:0"><label>O2 Sat (%)</label><input type="number" placeholder="98"></div><div class="fg" style="margin:0"><label>Weight (kg)</label><input type="number" placeholder="60"></div><div class="fg" style="margin:0"><label>Height (cm)</label><input type="number" placeholder="165"></div></div><div class="fg"><label>Triage Category</label><select><option>Green — Stable</option><option>Yellow — Urgent</option><option>Red — Critical</option></select></div><div class="fg"><label>Chief Complaint</label><textarea></textarea></div></div><div class="mf"><button class="btn btn-ghost" onclick="closeM('triage-modal')">Cancel</button><button class="btn btn-primary" onclick="saveForm('triage-modal','Vitals recorded!')">Save Vitals</button></div></div></div>
+
+<div id="doctor-modal" class="mo"><div class="md"><div class="mh"><h2>Add Doctor</h2><button class="close-btn" onclick="closeM('doctor-modal')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="mc"><div class="fg"><label>Full Name *</label><input type="text" placeholder="Dr. First Last"></div><div class="fr"><div class="fg"><label>Specialization *</label><select><option>Select...</option><option>General Practice</option><option>Cardiology</option><option>Pediatrics</option><option>Internal Medicine</option><option>Surgery</option><option>Neurology</option></select></div><div class="fg"><label>PRC License #</label><input type="text"></div></div><div class="fr"><div class="fg"><label>Email *</label><input type="email"></div><div class="fg"><label>Phone *</label><input type="tel"></div></div><div class="fg"><label>Schedule</label><input type="text" placeholder="e.g. Mon-Fri 08:00-17:00"></div></div><div class="mf"><button class="btn btn-ghost" onclick="closeM('doctor-modal')">Cancel</button><button class="btn btn-primary" onclick="saveForm('doctor-modal','Doctor added!')">Add Doctor</button></div></div></div>
+
+<div id="er-modal" class="mo"><div class="md"><div class="mh"><h2>New ER Case</h2><button class="close-btn" onclick="closeM('er-modal')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="mc"><div class="fr"><div class="fg"><label>Patient Name</label><input type="text" placeholder="If unknown, describe"></div><div class="fg"><label>Arrived</label><input type="time"></div></div><div class="fg"><label>Chief Complaint *</label><input type="text"></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px"><div class="fg" style="margin:0"><label>BP</label><input type="text" placeholder="120/80"></div><div class="fg" style="margin:0"><label>HR</label><input type="number"></div><div class="fg" style="margin:0"><label>O2 %</label><input type="number"></div></div><div class="fr"><div class="fg"><label>Priority</label><select><option>Critical</option><option>Urgent</option><option>Non-Urgent</option></select></div><div class="fg"><label>Assigned Doctor</label><select><option>Unassigned</option><option>Dr. Jose Reyes</option><option>Dr. Antonio Lim</option></select></div></div></div><div class="mf"><button class="btn btn-ghost" onclick="closeM('er-modal')">Cancel</button><button class="btn btn-primary" onclick="saveForm('er-modal','ER case created!')">Create Case</button></div></div></div>
+
+<div id="admission-modal" class="mo"><div class="md"><div class="mh"><h2>New Admission</h2><button class="close-btn" onclick="closeM('admission-modal')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="mc"><div class="fr"><div class="fg"><label>Patient *</label><select><option>Select...</option><option>Maria Santos</option><option>Roberto Cruz</option></select></div><div class="fg"><label>Date *</label><input type="date"></div></div><div class="fr"><div class="fg"><label>Ward *</label><select><option>Select...</option><option>General Ward A</option><option>General Ward B</option><option>Private Rooms</option><option>ICU</option><option>Pediatric</option><option>Maternity</option></select></div><div class="fg"><label>Bed No.</label><input type="number" min="1"></div></div><div class="fr"><div class="fg"><label>Doctor *</label><select><option>Select...</option><option>Dr. Jose Reyes</option><option>Dr. Maria Garcia</option><option>Dr. Antonio Lim</option></select></div><div class="fg"><label>Type</label><select><option>Emergency</option><option>Planned</option><option>Transfer</option></select></div></div><div class="fg"><label>Reason</label><textarea></textarea></div></div><div class="mf"><button class="btn btn-ghost" onclick="closeM('admission-modal')">Cancel</button><button class="btn btn-primary" onclick="saveForm('admission-modal','Patient admitted!')">Admit</button></div></div></div>
+
+<div id="surgery-modal" class="mo"><div class="md"><div class="mh"><h2>Schedule Surgery</h2><button class="close-btn" onclick="closeM('surgery-modal')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="mc"><div class="fr"><div class="fg"><label>Patient *</label><select><option>Select...</option><option>Maria Santos</option><option>Elena Flores</option></select></div><div class="fg"><label>Date *</label><input type="date"></div></div><div class="fg"><label>Procedure *</label><input type="text" placeholder="e.g. Appendectomy"></div><div class="fr"><div class="fg"><label>Surgeon *</label><select><option>Select...</option><option>Dr. Jose Reyes</option><option>Dr. Maria Garcia</option></select></div><div class="fg"><label>OT Room</label><select><option>OT-1</option><option>OT-2</option><option>OT-3</option></select></div></div><div class="fr"><div class="fg"><label>Start Time</label><input type="time"></div><div class="fg"><label>Est. Duration</label><input type="text" placeholder="e.g. 2 hours"></div></div></div><div class="mf"><button class="btn btn-ghost" onclick="closeM('surgery-modal')">Cancel</button><button class="btn btn-primary" onclick="saveForm('surgery-modal','Surgery scheduled!')">Schedule</button></div></div></div>
+
+<div id="lab-modal" class="mo"><div class="md"><div class="mh"><h2>Request Lab Test</h2><button class="close-btn" onclick="closeM('lab-modal')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="mc"><div class="fr"><div class="fg"><label>Patient *</label><select><option>Select...</option><option>Maria Santos</option><option>Roberto Cruz</option></select></div><div class="fg"><label>Date *</label><input type="date"></div></div><div class="fr"><div class="fg"><label>Test Type *</label><select><option>Select...</option><option>CBC</option><option>Urinalysis</option><option>Blood Chemistry</option><option>Lipid Profile</option><option>HbA1c</option><option>Thyroid Function</option></select></div><div class="fg"><label>Urgency</label><select><option>Routine</option><option>Urgent</option><option>STAT</option></select></div></div><div class="fg"><label>Requested By *</label><input type="text"></div></div><div class="mf"><button class="btn btn-ghost" onclick="closeM('lab-modal')">Cancel</button><button class="btn btn-primary" onclick="saveForm('lab-modal','Test requested!')">Submit</button></div></div></div>
+
+<div id="medicine-modal" class="mo"><div class="md"><div class="mh"><h2>Add Medicine</h2><button class="close-btn" onclick="closeM('medicine-modal')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="mc"><div class="fg"><label>Medicine Name *</label><input type="text"></div><div class="fr"><div class="fg"><label>Category *</label><select><option>Select...</option><option>Antibiotic</option><option>Analgesic</option><option>Antihypertensive</option><option>Antidiabetic</option></select></div><div class="fg"><label>Quantity *</label><input type="number" min="0"></div></div><div class="fr"><div class="fg"><label>Unit Price (₱) *</label><input type="number" step="0.01"></div><div class="fg"><label>Min. Threshold</label><input type="number" min="0"></div></div><div class="fr"><div class="fg"><label>Expiry Date *</label><input type="date"></div><div class="fg"><label>Supplier</label><input type="text"></div></div></div><div class="mf"><button class="btn btn-ghost" onclick="closeM('medicine-modal')">Cancel</button><button class="btn btn-primary" onclick="saveForm('medicine-modal','Medicine added!')">Add</button></div></div></div>
+
+<div id="billing-modal" class="mo"><div class="md"><div class="mh"><h2>Create Invoice</h2><button class="close-btn" onclick="closeM('billing-modal')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="mc"><div class="fr"><div class="fg"><label>Patient *</label><select><option>Select...</option><option>Maria Santos</option><option>Roberto Cruz</option></select></div><div class="fg"><label>Date *</label><input type="date"></div></div><div class="fg"><label>Services</label><textarea placeholder="Consultation, tests, medications, room charges..."></textarea></div><div class="fr"><div class="fg"><label>Total (₱) *</label><input type="number" step="0.01"></div><div class="fg"><label>Paid (₱)</label><input type="number" step="0.01"></div></div><div class="fr"><div class="fg"><label>Payment Method</label><select><option>Cash</option><option>PhilHealth</option><option>HMO</option><option>Bank Transfer</option></select></div><div class="fg"><label>Status</label><select><option>Unpaid</option><option>Partial</option><option>Paid</option></select></div></div></div><div class="mf"><button class="btn btn-ghost" onclick="closeM('billing-modal')">Cancel</button><button class="btn btn-primary" onclick="saveForm('billing-modal','Invoice created!')">Create</button></div></div></div>
+
+<div id="staff-modal" class="mo"><div class="md"><div class="mh"><h2>Add Staff</h2><button class="close-btn" onclick="closeM('staff-modal')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="mc"><div class="fg"><label>Full Name *</label><input type="text"></div><div class="fr"><div class="fg"><label>Role *</label><input type="text" placeholder="e.g. Staff Nurse"></div><div class="fg"><label>Department *</label><select><option>Select...</option><option>General Ward</option><option>Emergency</option><option>Laboratory</option><option>Pharmacy</option><option>Radiology</option><option>ICU</option></select></div></div><div class="fr"><div class="fg"><label>Shift</label><select><option>Morning</option><option>Afternoon</option><option>Night</option></select></div><div class="fg"><label>Salary (₱)</label><input type="number"></div></div><div class="fr"><div class="fg"><label>Email</label><input type="email"></div><div class="fg"><label>Phone</label><input type="tel"></div></div></div><div class="mf"><button class="btn btn-ghost" onclick="closeM('staff-modal')">Cancel</button><button class="btn btn-primary" onclick="saveForm('staff-modal','Staff added!')">Add Staff</button></div></div></div>
+
+<script>
+// ── NAVIGATION ──
+const TITLES = {
+  dashboard:['Dashboard','Live overview of Maya Medical Clinic'],
+  patients:['Patients','Register and manage all patients'],
+  appointments:['Appointments','Schedule and manage consultations'],
+  emr:['Medical Records','Electronic patient records and clinical notes'],
+  prescriptions:['Prescriptions','Issue and manage patient prescriptions'],
+  triage:['Triage / Vitals','Record and monitor patient vitals on arrival'],
+  doctors:['Doctors','Physician profiles and schedules'],
+  emergency:['Emergency / ER','Active emergency cases and triage'],
+  inpatient:['Inpatient / Wards','Bed allocation and patient admissions'],
+  surgery:['Surgery / OT','Operating theatre schedule and surgical cases'],
+  laboratory:['Laboratory','Lab test requests and results'],
+  radiology:['Radiology / X-Ray','Imaging requests and diagnostic results'],
+  bloodbank:['Blood Bank','Blood inventory and transfusion management'],
+  discharge:['Discharge Management','Process and track patient discharges'],
+  pharmacy:['Pharmacy','Medicine dispensing and inventory'],
+  inventory:['Inventory','Medical supplies and equipment tracking'],
+  suppliers:['Suppliers','Vendor and purchase order management'],
+  billing:['Billing','Invoice and payment management'],
+  insurance:['Insurance / HMO','Claims and coverage management'],
+  payroll:['Payroll','Staff salary and compensation management'],
+  staff:['Staff / HR','Employee records, roles and shifts'],
+  ambulance:['Ambulance','Fleet management and dispatch'],
+  mortuary:['Mortuary','Deceased patient management and records'],
+  reports:['Reports & Analytics','Clinical and financial performance'],
+  settings:['Settings','System configuration and preferences'],
+};
+
+document.querySelectorAll('.ni').forEach(btn => {
+  btn.addEventListener('click', () => switchPage(btn.dataset.page));
+});
+
+function switchPage(page) {
+  document.querySelectorAll('.ni').forEach(n => n.classList.remove('active'));
+  const nb = document.querySelector(`.ni[data-page="${page}"]`);
+  if (nb) { nb.classList.add('active'); nb.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById(page + '-page');
+  if (pg) pg.classList.add('active');
+  const t = TITLES[page] || ['Dashboard',''];
+  document.getElementById('pg-title').textContent = t[0];
+  document.getElementById('pg-sub').textContent = t[1];
+  document.querySelector('.ca').scrollTo(0, 0);
+}
+
+// ── MODALS ──
+function openM(id) { document.getElementById(id).classList.add('active'); }
+function closeM(id) { document.getElementById(id).classList.remove('active'); }
+document.querySelectorAll('.mo').forEach(m => m.addEventListener('click', e => { if(e.target===m) m.classList.remove('active'); }));
+function saveForm(id, msg) { closeM(id); toast(msg,'success'); }
+
+// ── TOAST ──
+function toast(msg, type='') {
+  const icons = { success:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>', danger:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/></svg>', warning:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>' };
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = (icons[type]||'') + `<span>${msg}</span>`;
+  document.body.appendChild(el);
+  setTimeout(() => { el.style.opacity='0'; el.style.transition='opacity .3s'; setTimeout(()=>el.remove(),300); }, 2600);
+}
+
+// ── WARD BEDS ──
+function renderWard(id, total, occupied, type) {
+  const c = document.getElementById(id); if(!c) return;
+  c.innerHTML = '';
+  const col = { teal:['rgba(14,165,160,.18)','var(--accent)'], danger:['rgba(239,68,68,.18)','var(--danger)'], info:['rgba(99,102,241,.18)','var(--info)'] };
+  for(let i=1;i<=total;i++) {
+    const occ = i<=occupied;
+    const [bg,border] = occ ? (col[type]||col.teal) : ['var(--g100)','var(--g300)'];
+    const d = document.createElement('div');
+    d.style.cssText = `aspect-ratio:1;border-radius:7px;border:2px solid ${border};background:${bg};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:${occ?border:'var(--g400)'};cursor:pointer;transition:all .15s`;
+    d.title = `Bed ${i} — ${occ?'Occupied':'Available'}`;
+    d.textContent = i;
+    d.addEventListener('click', () => toast(`Bed ${i}: ${occ?'Occupied':'Available'}`, occ?'danger':'success'));
+    d.addEventListener('mouseenter', () => d.style.transform='scale(1.1)');
+    d.addEventListener('mouseleave', () => d.style.transform='');
+    c.appendChild(d);
+  }
+}
+renderWard('ward-a',20,14,'teal');
+renderWard('ward-b',20,18,'danger');
+renderWard('ward-icu',8,5,'danger');
+renderWard('ward-ped',15,9,'info');
+</script>
+</body>
+</html>
